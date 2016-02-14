@@ -1,1 +1,1 @@
-Welcome to the rest-framework wiki!
+[Modules SQL Migrations](https://github.com/Daeliin/rest-framework/wiki/Modules-SQL-migrations)
