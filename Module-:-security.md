@@ -1,5 +1,3 @@
-# Security module
-
 ## SQL migrations
 ```sql
 CREATE TABLE user(
