@@ -1,6 +1,6 @@
-# Modules SQL migrations
+# Security module
 
-## security
+## SQL migrations
 ```sql
 CREATE TABLE user(
     id BIGINT PRIMARY KEY AUTO_INCREMENT, 
