@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS article(
     content TEXT NOT NULL,
     datetime_created DATETIME NOT NULL,
     datetime_published DATETIME,
-    published BOOLEAN,
+    published BOOLEAN NOT NULL DEFAULT FALSE,
     PRIMARY KEY (id),
     FOREIGN KEY (author_id) REFERENCES user(id) 
 );
@@ -16,9 +16,8 @@ CREATE TABLE IF NOT EXISTS article(
 CREATE TABLE IF NOT EXISTS post(
     id BIGINT NOT NULL AUTO_INCREMENT,
     datetime_created DATETIME NOT NULL,
-    datetime_published DATETIME,
-    published BOOLEAN,
-    posted BOOLEAN,
+    datetime_posted DATETIME,
+    posted BOOLEAN NOT NULL DEFAULT FALSE,
     PRIMARY KEY (id)
 );
 
