@@ -44,4 +44,7 @@ CREATE TABLE IF NOT EXISTS comment(
     FOREIGN KEY (article_id) REFERENCES article(id), 
     FOREIGN KEY (post_id) REFERENCES post(id)
 );
+
+INSERT INTO permission(label) VALUES
+('ROLE_MODERATOR'),    
 ```
