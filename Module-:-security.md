@@ -24,4 +24,8 @@ CREATE TABLE user_permission(
     FOREIGN KEY (user_id) REFERENCES user(id),
     FOREIGN KEY (permission_id) REFERENCES permission(id)
 );
+
+INSERT INTO permission(label) VALUES
+('ROLE_ADMIN'),    
+('ROLE_USER'); 
 ```
