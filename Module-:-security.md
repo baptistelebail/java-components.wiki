@@ -31,9 +31,9 @@ CREATE TABLE account_permission(
     FOREIGN KEY (permission_id) REFERENCES permission(id)
 );
 
-CREATE INDEX index_account_id ON user_(account_id);
-CREATE INDEX index_account_account_id ON account_permission(account_id);
-CREATE INDEX index_account_permission_id ON account_permission(permission_id);
+CREATE INDEX index_user_account_id ON user_(account_id);
+CREATE INDEX index_accountpermission_account_id ON account_permission(account_id);
+CREATE INDEX index_accountpermission_permission_id ON account_permission(permission_id);
 
 INSERT INTO permission(label) VALUES
 ('ROLE_ADMIN'),
