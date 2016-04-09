@@ -10,6 +10,13 @@ CREATE TABLE account(
     enabled BOOLEAN NOT NULL DEFAULT FALSE
 ); 
 
+CREATE TABLE user_(
+    id BIGINT PRIMARY KEY AUTO_INCREMENT, 
+    account_id BIGINT NOT NULL,
+    UNIQUE(account_id),
+    FOREIGN KEY (account_id) REFERENCES account(id)
+);
+
 CREATE TABLE permission(
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
     label VARCHAR(255) NOT NULL UNIQUE
@@ -23,6 +30,10 @@ CREATE TABLE account_permission(
     FOREIGN KEY (account_id) REFERENCES account(id),
     FOREIGN KEY (permission_id) REFERENCES permission(id)
 );
+
+CREATE INDEX index_account_id ON user_(account_id);
+CREATE INDEX index_account_account_id ON account_permission(account_id);
+CREATE INDEX index_account_permission_id ON account_permission(permission_id);
 
 INSERT INTO permission(label) VALUES
 ('ROLE_ADMIN'),
