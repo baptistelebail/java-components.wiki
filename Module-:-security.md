@@ -10,13 +10,6 @@ CREATE TABLE account(
     enabled BOOLEAN NOT NULL DEFAULT FALSE
 ); 
 
-CREATE TABLE user_(
-    id BIGINT PRIMARY KEY AUTO_INCREMENT, 
-    account_id BIGINT NOT NULL,
-    UNIQUE(account_id),
-    FOREIGN KEY (account_id) REFERENCES account(id)
-);
-
 CREATE TABLE permission(
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
     label VARCHAR(255) NOT NULL UNIQUE
