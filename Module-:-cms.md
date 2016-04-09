@@ -45,5 +45,5 @@ CREATE TABLE IF NOT EXISTS comment(
 );
 
 INSERT INTO permission(label) VALUES
-('ROLE_MODERATOR'),    
+('ROLE_MODERATOR');    
 ```
