@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS news(
     content TEXT NOT NULL,
     creation_date DATETIME NOT NULL,
     PRIMARY KEY (id),
-    FOREIGN KEY (article_id) REFERENCES article(id);
+    FOREIGN KEY (article_id) REFERENCES article(id)
 );
 
 CREATE TABLE IF NOT EXISTS comment(
