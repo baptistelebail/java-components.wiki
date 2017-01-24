@@ -2,7 +2,7 @@
 ```sql
 -- Schema
 CREATE TABLE account (
-  id bigint(20) NOT NULL,
+  id bigint(20) NOT NULL AUTO_INCREMENT,
   uuid varchar(255) DEFAULT NULL,
   email varchar(255) NOT NULL,
   enabled boolean NOT NULL DEFAULT FALSE,
