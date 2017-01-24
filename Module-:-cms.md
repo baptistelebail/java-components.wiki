@@ -1,37 +1,32 @@
 ## SQL migrations
 ```sql
-CREATE TABLE IF NOT EXISTS article(
-    id BIGINT NOT NULL AUTO_INCREMENT,
-    author_id BIGINT NOT NULL,
-    title VARCHAR(255) NOT NULL,
-    description TEXT NOT NULL,
-    content TEXT NOT NULL,
-    creation_date DATETIME NOT NULL,
-    publication_date DATETIME,
-    published BOOLEAN NOT NULL DEFAULT FALSE,
-    PRIMARY KEY (id),
-    FOREIGN KEY (author_id) REFERENCES account(id) 
-);
+CREATE TABLE article (
+  id bigint(20) NOT NULL AUTO_INCREMENT,
+  uuid varchar(255) DEFAULT NULL,
+  content longtext NOT NULL,
+  creation_date datetime DEFAULT NULL,
+  description longtext NOT NULL,
+  publication_date datetime DEFAULT NULL,
+  published boolean NOT NULL,
+  title varchar(255) NOT NULL,
+  author_id bigint(20) NOT NULL,
+  url_friendly_title varchar(255) NOT NULL
+);    
 
-CREATE TABLE IF NOT EXISTS news(
-    id BIGINT NOT NULL AUTO_INCREMENT,
-    article_id BIGINT NOT NULL,
-    author_id BIGINT NOT NULL,
-    content TEXT NOT NULL,
-    creation_date DATETIME NOT NULL,
-    PRIMARY KEY (id),
-    FOREIGN KEY (article_id) REFERENCES article(id)
+CREATE TABLE news (
+  id bigint(20) NOT NULL,
+  uuid varchar(255) DEFAULT NULL,
+  content longtext NOT NULL,
+  creation_date datetime DEFAULT NULL,
+  source varchar(255) DEFAULT NULL,
+  article_id bigint(20) NOT NULL,
+  author_id bigint(20) NOT NULL
+)
+CREATE TABLE comment (
+  id bigint(20) NOT NULL AUTO_INCREMENt,
+  uuid varchar(255) DEFAULT NULL,
+  content longtext NOT NULL,
+  creation_date datetime DEFAULT NULL,
+  author_id bigint(20) NOT NULL
 );
-
-CREATE TABLE IF NOT EXISTS comment(
-    id BIGINT NOT NULL AUTO_INCREMENT,
-    author_id BIGINT NOT NULL,
-    content TEXT NOT NULL,
-    creation_date DATETIME NOT NULL,
-    PRIMARY KEY (id),
-    FOREIGN KEY (author_id) REFERENCES user(id)
-);
-
-INSERT INTO permission(label) VALUES
-('ROLE_MODERATOR');    
 ```
