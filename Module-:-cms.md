@@ -46,7 +46,7 @@ ADD CONSTRAINT fk_comment_author_id FOREIGN KEY (author_id) REFERENCES account (
 ALTER TABLE article
 ADD PRIMARY KEY (id),
 ADD UNIQUE KEY uk_article_uuid (uuid),
-ADD KEY FK3dg5w3lcj1rltfw61qpja9s9g (author_id);
+ADD KEY idx_article_author_id (author_id);
 
 ALTER TABLE news
 ADD PRIMARY KEY (id),
