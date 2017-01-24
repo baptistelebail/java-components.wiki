@@ -1,5 +1,6 @@
 ## SQL migrations
 ```sql
+-- Schema
 CREATE TABLE article (
   id bigint(20) NOT NULL AUTO_INCREMENT,
   uuid varchar(255) DEFAULT NULL,
