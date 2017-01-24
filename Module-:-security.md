@@ -1,15 +1,16 @@
 ## SQL migrations
 ```sql
 -- Schema
-CREATE TABLE account(
-    id BIGINT PRIMARY KEY AUTO_INCREMENT, 
-    email VARCHAR(255) NOT NULL UNIQUE,
-    username VARCHAR(255) NOT NULL UNIQUE, 
-    password VARCHAR(255) NOT NULL,
-    token VARCHAR(128) NOT NULL,
-    signup_date DATETIME,
-    enabled BOOLEAN NOT NULL DEFAULT FALSE
-); 
+CREATE TABLE account (
+  id bigint(20) NOT NULL,
+  uuid varchar(255) DEFAULT NULL,
+  email varchar(255) NOT NULL,
+  enabled boolean NOT NULL DEFAULT FALSE,
+  password varchar(255) DEFAULT NULL,
+  signup_date datetime DEFAULT NULL,
+  token varchar(255) DEFAULT NULL,
+  username varchar(30) NOT NULL
+);
 
 CREATE TABLE permission (
   id bigint(20) NOT NULL AUTO_INCREMENT,
