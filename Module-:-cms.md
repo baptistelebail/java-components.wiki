@@ -33,29 +33,29 @@ CREATE TABLE comment (
 
 -- Constraints
 ALTER TABLE article 
-ADD CONSTRAINT FK3dg5w3lcj1rltfw61qpja9s9g FOREIGN KEY (author_id) REFERENCES account (id);
+ADD CONSTRAINT fk_article_author_id FOREIGN KEY (author_id) REFERENCES account (id);
 
 ALTER TABLE news
-ADD CONSTRAINT FK7xsabljsveigvl9qmr77bd67y FOREIGN KEY (article_id) REFERENCES article (id),
-ADD CONSTRAINT FKjts1u7qhfki6ma2pxu13thvjg FOREIGN KEY (author_id) REFERENCES account (id);
+ADD CONSTRAINT fk_news_article_id FOREIGN KEY (article_id) REFERENCES article (id),
+ADD CONSTRAINT tk_news_author_id FOREIGN KEY (author_id) REFERENCES account (id);
 
 ALTER TABLE comment
-ADD CONSTRAINT FKrv3ioi1asorsx190lfsdnkw19 FOREIGN KEY (author_id) REFERENCES account (id);
+ADD CONSTRAINT fk_comment_author_id FOREIGN KEY (author_id) REFERENCES account (id);
 
 -- Indexes
 ALTER TABLE article
 ADD PRIMARY KEY (id),
-ADD UNIQUE KEY UK_h2h64v7pemnpk4whr1fq9mtut (uuid),
+ADD UNIQUE KEY uk_article_uuid (uuid),
 ADD KEY FK3dg5w3lcj1rltfw61qpja9s9g (author_id);
 
 ALTER TABLE news
 ADD PRIMARY KEY (id),
-ADD UNIQUE KEY UK_qaph957ypwlirctcv0vsg46p0 (uuid),
-ADD KEY FK7xsabljsveigvl9qmr77bd67y (article_id),
-ADD KEY FKjts1u7qhfki6ma2pxu13thvjg (author_id);
+ADD UNIQUE KEY uk_news_uuid (uuid),
+ADD KEY idx_news_article_id (article_id),
+ADD KEY idx_news_author_id (author_id);
 
 ALTER TABLE comment
 ADD PRIMARY KEY (id),
-ADD UNIQUE KEY UK_b0o8pssjh8xdbpydjp5ualue9 (uuid),
-ADD KEY FKrv3ioi1asorsx190lfsdnkw19 (author_id);
+ADD UNIQUE KEY uk_comment_uuid (uuid),
+ADD KEY idx_comment_author_id (author_id);
 ```
