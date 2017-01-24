@@ -25,6 +25,11 @@ CREATE TABLE account_permission (
   permission_id bigint(20) NOT NULL
 );
 
+-- Constraints
+ALTER TABLE account_permission
+ADD CONSTRAINT FK4pl4ktiq7hgfchxntsjyj4uco FOREIGN KEY (permission_id) REFERENCES permission (id),
+ADD CONSTRAINT FKcd0ncle1mucnx6xouis6glo94 FOREIGN KEY (account_id) REFERENCES account (id);
+
 -- Indexes
 ALTER TABLE account
 ADD PRIMARY KEY (id),
