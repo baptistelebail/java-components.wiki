@@ -27,26 +27,26 @@ CREATE TABLE account_permission (
 
 -- Constraints
 ALTER TABLE account_permission
-ADD CONSTRAINT FK4pl4ktiq7hgfchxntsjyj4uco FOREIGN KEY (permission_id) REFERENCES permission (id),
-ADD CONSTRAINT FKcd0ncle1mucnx6xouis6glo94 FOREIGN KEY (account_id) REFERENCES account (id);
+ADD CONSTRAINT fk_account_permission_permission_id FOREIGN KEY (permission_id) REFERENCES permission (id),
+ADD CONSTRAINT fk_account_permission_account_id FOREIGN KEY (account_id) REFERENCES account (id);
 
 -- Indexes
 ALTER TABLE account
 ADD PRIMARY KEY (id),
-ADD UNIQUE KEY UK_q0uja26qgu1atulenwup9rxyr (email),
-ADD UNIQUE KEY UK_gex1lmaqpg0ir5g1f5eftyaa1 (username),
-ADD UNIQUE KEY UK_frnp5g2qs47uu764ln1rymxur (uuid);
+ADD UNIQUE KEY uk_account_email (email),
+ADD UNIQUE KEY uk_account_username (username),
+ADD UNIQUE KEY uk_account_uuid (uuid);
 
 ALTER TABLE permission
 ADD PRIMARY KEY (id),
-ADD UNIQUE KEY UK_aoqbnt5t16idntgpiba72acn2 (label),
-ADD UNIQUE KEY UK_demnsbulyf6plpowb2cfn1gen (uuid);
+ADD UNIQUE KEY uk_permission_label (label),
+ADD UNIQUE KEY uk_permission_uuid (uuid);
 
 ALTER TABLE account_permission
 ADD PRIMARY KEY (id),
-ADD UNIQUE KEY UK_k5xghwbps2yimmi8wy1sb4kif (uuid),
-ADD KEY FKcd0ncle1mucnx6xouis6glo94 (account_id),
-ADD KEY FK4pl4ktiq7hgfchxntsjyj4uco (permission_id);
+ADD UNIQUE KEY uk_account_permission_uuid (uuid),
+ADD KEY idx_account_permission_account_id (account_id),
+ADD KEY idx_account_permission_permission_id (permission_id);
 
 -- Initial data
 INSERT INTO account (id, uuid, email, enabled, password, signup_date, token, username) VALUES
