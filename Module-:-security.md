@@ -1,5 +1,6 @@
 ## SQL migrations
 ```sql
+-- Schema
 CREATE TABLE account(
     id BIGINT PRIMARY KEY AUTO_INCREMENT, 
     email VARCHAR(255) NOT NULL UNIQUE,
@@ -10,32 +11,45 @@ CREATE TABLE account(
     enabled BOOLEAN NOT NULL DEFAULT FALSE
 ); 
 
-CREATE TABLE user_(
-    id BIGINT PRIMARY KEY AUTO_INCREMENT, 
-    account_id BIGINT NOT NULL,
-    UNIQUE(account_id),
-    FOREIGN KEY (account_id) REFERENCES account(id)
+CREATE TABLE permission (
+  id bigint(20) NOT NULL AUTO_INCREMENT,
+  uuid varchar(255) DEFAULT NULL,
+  label varchar(255) NOT NULL
 );
 
-CREATE TABLE permission(
-    id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    label VARCHAR(255) NOT NULL UNIQUE
+CREATE TABLE account_permission (
+  id bigint(20) NOT NULL AUTO_INCREMENT,
+  uuid varchar(255) DEFAULT NULL,
+  account_id bigint(20) NOT NULL,
+  permission_id bigint(20) NOT NULL
 );
 
-CREATE TABLE account_permission(
-    id BIGINT PRIMARY KEY,
-    account_id BIGINT NOT NULL,
-    permission_id BIGINT NOT NULL,
-    UNIQUE(account_id, permission_id),
-    FOREIGN KEY (account_id) REFERENCES account(id),
-    FOREIGN KEY (permission_id) REFERENCES permission(id)
-);
+-- Indexes
+ALTER TABLE account
+ADD PRIMARY KEY (id),
+ADD UNIQUE KEY UK_q0uja26qgu1atulenwup9rxyr (email),
+ADD UNIQUE KEY UK_gex1lmaqpg0ir5g1f5eftyaa1 (username),
+ADD UNIQUE KEY UK_frnp5g2qs47uu764ln1rymxur (uuid);
 
-CREATE INDEX index_user_account_id ON user_(account_id);
-CREATE INDEX index_accountpermission_account_id ON account_permission(account_id);
-CREATE INDEX index_accountpermission_permission_id ON account_permission(permission_id);
+ALTER TABLE permission
+ADD PRIMARY KEY (id),
+ADD UNIQUE KEY UK_aoqbnt5t16idntgpiba72acn2 (label),
+ADD UNIQUE KEY UK_demnsbulyf6plpowb2cfn1gen (uuid);
 
-INSERT INTO permission(label) VALUES
-('ROLE_ADMIN'),
-('ROLE_USER');
+ALTER TABLE account_permission
+ADD PRIMARY KEY (id),
+ADD UNIQUE KEY UK_k5xghwbps2yimmi8wy1sb4kif (uuid),
+ADD KEY FKcd0ncle1mucnx6xouis6glo94 (account_id),
+ADD KEY FK4pl4ktiq7hgfchxntsjyj4uco (permission_id);
+
+-- Initial data
+INSERT INTO account (id, uuid, email, enabled, password, signup_date, token, username) VALUES
+(1, '39694106-6971-4279-a66a-d65cda25df02', 'admin@sample.com', true, '$2a$10$ggIHKT/gYkYk0Bt2yP4xvOybahPn7GfSwC0T3fYhCzrZ9ta9LAYt6', '2017-01-01 00:00:00', 'b5e655641f1d05a415d5ea30d4fd25dcd03ea4a187c5d121d221454c03770f9f98101c206878b25697a79c924149da6802af8e97fbed4999c0dd838577590d9e', 'admin');
+
+INSERT INTO permission (id, uuid, label) VALUES
+(1, '19694106-6971-4279-a66a-d65cda25df00', 'ADMIN'),
+(2, '29694106-6971-4279-a66a-d65cda25df01', 'USER');
+
+INSERT INTO account_permission (id, uuid, account_id, permission_id) VALUES
+(1, '69694106-6971-4279-a66a-d65cda25df05', 1, 1);
 ```
