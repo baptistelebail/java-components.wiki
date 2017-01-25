@@ -2,7 +2,7 @@
 ```sql
 -- Schema
 CREATE TABLE article (
-  id bigint(20) NOT NULL AUTO_INCREMENT,
+  id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
   uuid varchar(255) DEFAULT NULL,
   content longtext NOT NULL,
   creation_date datetime DEFAULT NULL,
@@ -15,7 +15,7 @@ CREATE TABLE article (
 );    
 
 CREATE TABLE news (
-  id bigint(20) NOT NULL AUTO_INCREMENT,
+  id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
   uuid varchar(255) DEFAULT NULL,
   content longtext NOT NULL,
   creation_date datetime DEFAULT NULL,
@@ -25,7 +25,7 @@ CREATE TABLE news (
 );
 
 CREATE TABLE comment (
-  id bigint(20) NOT NULL AUTO_INCREMENT,
+  id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
   uuid varchar(255) DEFAULT NULL,
   content longtext NOT NULL,
   creation_date datetime DEFAULT NULL,
@@ -45,18 +45,15 @@ ADD CONSTRAINT fk_comment_author_id FOREIGN KEY (author_id) REFERENCES account (
 
 -- Indexes
 ALTER TABLE article
-ADD PRIMARY KEY (id),
 ADD UNIQUE KEY uk_article_uuid (uuid),
 ADD KEY idx_article_author_id (author_id);
 
 ALTER TABLE news
-ADD PRIMARY KEY (id),
 ADD UNIQUE KEY uk_news_uuid (uuid),
 ADD KEY idx_news_article_id (article_id),
 ADD KEY idx_news_author_id (author_id);
 
 ALTER TABLE comment
-ADD PRIMARY KEY (id),
 ADD UNIQUE KEY uk_comment_uuid (uuid),
 ADD KEY idx_comment_author_id (author_id);
 ```
