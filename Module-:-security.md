@@ -2,7 +2,7 @@
 ```sql
 -- Schema
 CREATE TABLE account (
-  id bigint(20) NOT NULL AUTO_INCREMENT,
+  id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
   uuid varchar(255) DEFAULT NULL,
   email varchar(255) NOT NULL,
   enabled boolean NOT NULL DEFAULT FALSE,
@@ -13,13 +13,13 @@ CREATE TABLE account (
 );
 
 CREATE TABLE permission (
-  id bigint(20) NOT NULL AUTO_INCREMENT,
+  id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
   uuid varchar(255) DEFAULT NULL,
   label varchar(255) NOT NULL
 );
 
 CREATE TABLE account_permission (
-  id bigint(20) NOT NULL AUTO_INCREMENT,
+  id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
   uuid varchar(255) DEFAULT NULL,
   account_id bigint(20) NOT NULL,
   permission_id bigint(20) NOT NULL
@@ -32,18 +32,15 @@ ADD CONSTRAINT fk_account_permission_account_id FOREIGN KEY (account_id) REFEREN
 
 -- Indexes
 ALTER TABLE account
-ADD PRIMARY KEY (id),
 ADD UNIQUE KEY uk_account_email (email),
 ADD UNIQUE KEY uk_account_username (username),
 ADD UNIQUE KEY uk_account_uuid (uuid);
 
 ALTER TABLE permission
-ADD PRIMARY KEY (id),
 ADD UNIQUE KEY uk_permission_label (label),
 ADD UNIQUE KEY uk_permission_uuid (uuid);
 
 ALTER TABLE account_permission
-ADD PRIMARY KEY (id),
 ADD UNIQUE KEY uk_account_permission_uuid (uuid),
 ADD KEY idx_account_permission_account_id (account_id),
 ADD KEY idx_account_permission_permission_id (permission_id);
