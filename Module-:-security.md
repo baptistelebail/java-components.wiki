@@ -47,12 +47,12 @@ ADD KEY idx_account_permission_permission_id (permission_id);
 
 -- Initial data
 INSERT INTO account (id, uuid, email, enabled, password, signup_date, token, username) VALUES
-(1, '39694106-6971-4279-a66a-d65cda25df02', 'admin@sample.com', true, '$2a$10$ggIHKT/gYkYk0Bt2yP4xvOybahPn7GfSwC0T3fYhCzrZ9ta9LAYt6', '2017-01-01 00:00:00', 'b5e655641f1d05a415d5ea30d4fd25dcd03ea4a187c5d121d221454c03770f9f98101c206878b25697a79c924149da6802af8e97fbed4999c0dd838577590d9e', 'admin');
+(1, UUID(), 'admin@sample.com', true, '$2a$10$ggIHKT/gYkYk0Bt2yP4xvOybahPn7GfSwC0T3fYhCzrZ9ta9LAYt6', '2017-01-01 00:00:00', 'b5e655641f1d05a415d5ea30d4fd25dcd03ea4a187c5d121d221454c03770f9f98101c206878b25697a79c924149da6802af8e97fbed4999c0dd838577590d9e', 'admin');
 
 INSERT INTO permission (id, uuid, label) VALUES
-(1, '19694106-6971-4279-a66a-d65cda25df00', 'ADMIN'),
-(2, '29694106-6971-4279-a66a-d65cda25df01', 'USER');
+(1, UUID(), 'ADMIN'),
+(2, UUID(), 'USER');
 
 INSERT INTO account_permission (id, uuid, account_id, permission_id) VALUES
-(1, '69694106-6971-4279-a66a-d65cda25df05', 1, 1);
+(1, UUID(), 1, 1);
 ```
