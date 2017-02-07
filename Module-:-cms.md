@@ -3,7 +3,7 @@
 -- Schema
 CREATE TABLE article (
   id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
-  uuid varchar(255) DEFAULT NULL,
+  uuid varchar(255) NOT NULL,
   content longtext NOT NULL,
   creation_date datetime DEFAULT NULL,
   description longtext NOT NULL,
@@ -16,7 +16,7 @@ CREATE TABLE article (
 
 CREATE TABLE news (
   id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
-  uuid varchar(255) DEFAULT NULL,
+  uuid varchar(255) NOT NULL,
   content longtext NOT NULL,
   creation_date datetime DEFAULT NULL,
   source varchar(255) DEFAULT NULL,
@@ -26,7 +26,7 @@ CREATE TABLE news (
 
 CREATE TABLE comment (
   id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
-  uuid varchar(255) DEFAULT NULL,
+  uuid varchar(255) NOT NULL,
   content longtext NOT NULL,
   creation_date datetime DEFAULT NULL,
   author_id bigint(20) NOT NULL
