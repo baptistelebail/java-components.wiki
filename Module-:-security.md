@@ -3,7 +3,7 @@
 -- Schema
 CREATE TABLE account (
   id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
-  uuid varchar(255) DEFAULT NULL,
+  uuid varchar(255) NOT NULL,
   email varchar(255) NOT NULL,
   enabled boolean NOT NULL DEFAULT FALSE,
   password varchar(255) DEFAULT NULL,
@@ -14,13 +14,13 @@ CREATE TABLE account (
 
 CREATE TABLE permission (
   id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
-  uuid varchar(255) DEFAULT NULL,
+  uuid varchar(255) NOT NULL,
   label varchar(255) NOT NULL
 );
 
 CREATE TABLE account_permission (
   id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
-  uuid varchar(255) DEFAULT NULL,
+  uuid varchar(255) NOT NULL,
   account_id bigint(20) NOT NULL,
   permission_id bigint(20) NOT NULL
 );
