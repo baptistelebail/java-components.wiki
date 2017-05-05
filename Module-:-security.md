@@ -2,48 +2,33 @@
 ```sql
 -- Schema
 CREATE TABLE account (
-  id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
-  uuid varchar(255) NOT NULL,
-  email varchar(255) NOT NULL,
-  enabled boolean NOT NULL DEFAULT FALSE,
-  password varchar(255) DEFAULT NULL,
-  signup_date datetime DEFAULT NULL,
-  token varchar(255) DEFAULT NULL,
-  username varchar(30) NOT NULL
+    id VARCHAR(36) NOT NULL,
+    username VARCHAR(30) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    enabled BOOLEAN NOT NULL DEFAULT FALSE,
+    password VARCHAR(255) NOT NULL,
+    token VARCHAR(255) NOT NULL,
+    creation_date DATETIME NOT NULL
 );
+
+ALTER TABLE account ADD PRIMARY KEY (id);
+ALTER TABLE account ADD CONSTRAINT uk_account_username UNIQUE (username);
+ALTER TABLE account ADD CONSTRAINT uk_account_email UNIQUE (email);
 
 CREATE TABLE permission (
-  id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
-  uuid varchar(255) NOT NULL,
-  label varchar(255) NOT NULL
+    label VARCHAR(255) NOT NULL
 );
+
+ALTER TABLE permission ADD PRIMARY KEY (label);
 
 CREATE TABLE account_permission (
-  id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
-  uuid varchar(255) NOT NULL,
-  account_id bigint(20) NOT NULL,
-  permission_id bigint(20) NOT NULL
+    account_id VARCHAR(36) NOT NULL,
+    permission_label VARCHAR(255) NOT NULL
 );
 
--- Constraints
-ALTER TABLE account_permission
-ADD CONSTRAINT fk_account_permission_permission_id FOREIGN KEY (permission_id) REFERENCES permission (id),
-ADD CONSTRAINT fk_account_permission_account_id FOREIGN KEY (account_id) REFERENCES account (id);
-
--- Indexes
-ALTER TABLE account
-ADD UNIQUE KEY uk_account_email (email),
-ADD UNIQUE KEY uk_account_username (username),
-ADD UNIQUE KEY uk_account_uuid (uuid);
-
-ALTER TABLE permission
-ADD UNIQUE KEY uk_permission_label (label),
-ADD UNIQUE KEY uk_permission_uuid (uuid);
-
-ALTER TABLE account_permission
-ADD UNIQUE KEY uk_account_permission_uuid (uuid),
-ADD KEY idx_account_permission_account_id (account_id),
-ADD KEY idx_account_permission_permission_id (permission_id);
+ALTER TABLE account_permission ADD PRIMARY KEY (account_id, permission_label);
+ALTER TABLE account_permission ADD CONSTRAINT fk_account_permission_account_id FOREIGN KEY (account_id) REFERENCES account (id);
+ALTER TABLE account_permission ADD CONSTRAINT fk_account_permission_permission_label FOREIGN KEY (permission_label) REFERENCES permission (label);
 
 -- Initial data
 INSERT INTO account (id, uuid, email, enabled, password, signup_date, token, username) VALUES
