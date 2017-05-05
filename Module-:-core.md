@@ -1,14 +1,20 @@
 ## SQL migrations
 ```sql
 -- Schema
-CREATE TABLE event_log (
-  `id` bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
-  `uuid` varchar(255) NOT NULL,
-  `creation_date` datetime NOT NULL,
-  `description_key` varchar(255) NOT NULL
+CREATE TABLE country(
+    code VARCHAR(2) NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    creation_date DATETIME NOT NULL
 );
 
--- Indexes
-ALTER TABLE event_log
-ADD UNIQUE KEY uk_event_log_uuid (uuid);
+ALTER TABLE country ADD PRIMARY KEY (code);
+
+CREATE TABLE event_log (
+    id VARCHAR(36) NOT NULL,
+    creation_date DATETIME NOT NULL,
+    description_key VARCHAR(255) NOT NULL
+);
+
+ALTER TABLE event_log ADD PRIMARY KEY (id);
+ALTER TABLE event_log ADD INDEX idx_event_log_creation_date (creation_date);
 ```
