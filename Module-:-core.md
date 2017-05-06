@@ -1,3 +1,8 @@
+## i18n keys
+```properties
+daeliin.application.init
+```
+
 ## SQL migrations
 ```sql
 -- Schema
