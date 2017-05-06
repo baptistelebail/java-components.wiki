@@ -17,4 +17,10 @@ CREATE TABLE event_log (
 );
 
 ALTER TABLE event_log ADD PRIMARY KEY (id);
-ALTER TABLE event_log ADD INDEX idx_event_log_creation_date (creation_date);```
+ALTER TABLE event_log ADD INDEX idx_event_log_creation_date (creation_date);
+
+--- Data
+INSERT INTO event_log(id, creation_date, description_key) VALUES
+('IBAECZ0I', NOW(), 'daeliin.application.init');
+
+```
