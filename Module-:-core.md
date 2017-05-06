@@ -8,6 +8,7 @@ CREATE TABLE country(
 );
 
 ALTER TABLE country ADD PRIMARY KEY (code);
+ALTER TABLE country ADD INDEX idx_country_name (name);
 
 CREATE TABLE event_log (
     id VARCHAR(36) NOT NULL,
@@ -16,5 +17,4 @@ CREATE TABLE event_log (
 );
 
 ALTER TABLE event_log ADD PRIMARY KEY (id);
-ALTER TABLE event_log ADD INDEX idx_event_log_creation_date (creation_date);
-```
+ALTER TABLE event_log ADD INDEX idx_event_log_creation_date (creation_date);```
