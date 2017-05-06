@@ -1,7 +1,5 @@
 ## i18n keys
-```properties
-daeliin.application.init
-```
+`daeliin.application.init`
 
 ## SQL migrations
 ```sql
