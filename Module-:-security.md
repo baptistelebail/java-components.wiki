@@ -34,13 +34,15 @@ ALTER TABLE account_permission ADD CONSTRAINT fk_account_permission_account_id F
 ALTER TABLE account_permission ADD CONSTRAINT fk_account_permission_permission_label FOREIGN KEY (permission_label) REFERENCES permission (label);
 
 -- Initial data
-INSERT INTO account (id, uuid, email, enabled, password, signup_date, token, username) VALUES
-(1, UUID(), 'admin@sample.com', true, '$2a$10$ggIHKT/gYkYk0Bt2yP4xvOybahPn7GfSwC0T3fYhCzrZ9ta9LAYt6', '2017-01-01 00:00:00', 'b5e655641f1d05a415d5ea30d4fd25dcd03ea4a187c5d121d221454c03770f9f98101c206878b25697a79c924149da6802af8e97fbed4999c0dd838577590d9e', 'admin');
+INSERT INTO permission(label) VALUES
+('ADMIN'),
+('USER'),
+('MODERATOR');
 
-INSERT INTO permission (id, uuid, label) VALUES
-(1, UUID(), 'ADMIN'),
-(2, UUID(), 'USER');
+INSERT INTO account(id, username, email, enabled, password, token, creation_date) VALUES
+('BFKKNOMJ', 'admin', 'admin@daeliin.com', true, '$2a$10$ggIHKT/gYkYk0Bt2yP4xvOybahPn7GfSwC0T3fYhCzrZ9ta9LAYt6', 'b5e655641f1d05a415d5ea30d4fd25dcd03ea4a187c5d121d221454c03770f9f98101c206878b25697a79c924149da6802af8e97fbed4999c0dd838577590d9e', NOW());
 
-INSERT INTO account_permission (id, uuid, account_id, permission_id) VALUES
-(1, UUID(), 1, 1);
+INSERT INTO account_permission(account_id, permission_label) VALUES
+('BFKKNOMJ', 'ADMIN');
+
 ```
