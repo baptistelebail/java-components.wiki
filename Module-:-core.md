@@ -11,7 +11,7 @@ CREATE TABLE event_log (
 );
 
 ALTER TABLE event_log ADD PRIMARY KEY (id);
-ALTER TABLE event_log ADD INDEX idx_event_log_creation_date (creation_date);
+CREATE INDEX idx_event_log_creation_date ON event_log (creation_date);
 
 CREATE TABLE country(
     code VARCHAR(2) NOT NULL,
@@ -20,7 +20,7 @@ CREATE TABLE country(
 );
 
 ALTER TABLE country ADD PRIMARY KEY (code);
-ALTER TABLE country ADD INDEX idx_country_name (name);
+CREATE INDEX idx_country_name ON country (name);
 
 --- Data
 INSERT INTO event_log(id, creation_date, description_key) VALUES
