@@ -16,7 +16,7 @@ CREATE TABLE account (
 ALTER TABLE account ADD PRIMARY KEY (id);
 ALTER TABLE account ADD CONSTRAINT uk_account_username UNIQUE (username);
 ALTER TABLE account ADD CONSTRAINT uk_account_email UNIQUE (email);
-ALTER TABLE account ADD INDEX idx_account_creation_date (creation_date);
+CREATE INDEX idx_account_creation_date ON account (creation_date);
 
 CREATE TABLE permission (
     label VARCHAR(255) NOT NULL
