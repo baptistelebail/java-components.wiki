@@ -17,8 +17,8 @@ CREATE TABLE article(
 
 ALTER TABLE article ADD PRIMARY KEY (id);
 ALTER TABLE article ADD CONSTRAINT fk_article_account_id FOREIGN KEY (author_id) REFERENCES account (id);
-ALTER TABLE article ADD INDEX idx_article_creation_date (creation_date);
-ALTER TABLE article ADD INDEX idx_article_publication_date (publication_date);
+CREATE INDEX idx_article_creation_date ON article (creation_date);
+CREATE INDEX idx_article_publication_date ON article (publication_date);
 
 CREATE TABLE news(
     id VARCHAR(36) NOT NULL,
