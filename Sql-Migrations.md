@@ -1,7 +1,6 @@
 # SQL Migrations
 ## component-persistence
 ```sql
--- Schema
 CREATE TABLE event_log (
     id VARCHAR(36) NOT NULL,
     creation_date DATETIME NOT NULL,
@@ -23,7 +22,6 @@ CREATE INDEX idx_country_name ON country (name);
 
 ## component-cms
 ```sql
--- Schema
 CREATE TABLE account (
     id VARCHAR(36) NOT NULL,
     username VARCHAR(30) NOT NULL,
