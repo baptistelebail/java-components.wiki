@@ -1,5 +1,5 @@
 # SQL Migrations
-## component-core
+## component-persistence
 ```sql
 -- Schema
 CREATE TABLE event_log (
@@ -21,7 +21,7 @@ ALTER TABLE country ADD PRIMARY KEY (code);
 CREATE INDEX idx_country_name ON country (name);
 ```
 
-## component-security
+## component-cms
 ```sql
 -- Schema
 CREATE TABLE account (
@@ -54,11 +54,7 @@ CREATE TABLE account_permission (
 ALTER TABLE account_permission ADD PRIMARY KEY (account_id, permission_id);
 ALTER TABLE account_permission ADD CONSTRAINT fk_account_permission_account_id FOREIGN KEY (account_id) REFERENCES account (id);
 ALTER TABLE account_permission ADD CONSTRAINT fk_account_permission_permission_id FOREIGN KEY (permission_id) REFERENCES permission (id);
-```
 
-## component-cms
-```sql
--- Schema
 CREATE TABLE article(
     id VARCHAR(36) NOT NULL,
     creation_date DATETIME NOT NULL,
