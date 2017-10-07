@@ -1,5 +1,5 @@
 # SQL Migrations
-## component-persistence
+## component-cms
 ```sql
 CREATE TABLE event_log (
     id VARCHAR(36) NOT NULL,
@@ -18,10 +18,7 @@ CREATE TABLE country(
 
 ALTER TABLE country ADD PRIMARY KEY (code);
 CREATE INDEX idx_country_name ON country (name);
-```
 
-## component-cms
-```sql
 CREATE TABLE account (
     id VARCHAR(36) NOT NULL,
     username VARCHAR(30) NOT NULL,
