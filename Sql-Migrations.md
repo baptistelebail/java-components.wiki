@@ -61,7 +61,7 @@ CREATE TABLE news(
     content VARCHAR(5000),
     source VARCHAR(500),
     publication_date DATETIME,
-    published BOOLEAN NOT NULL DEFAULT FALSE
+    status NOT NULL DEFAULT "DRAFT"
 );
 
 ALTER TABLE news ADD PRIMARY KEY (id);
